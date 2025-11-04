@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Feedback Wall</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Mini Feedback Wall</h1>
+    </div>
+
+    <form id="feedback-form" class="card">
+      <div class="field">
+        <label for="username">Username <span id="username-count" class="count"></span></label>
+        <input id="username" name="username" type="text" placeholder="Your name" required maxlength="50" />
+      </div>
+      <div class="field">
+        <label for="message">Feedback <span id="message-count" class="count"></span></label>
+        <textarea id="message" name="message" rows="3" placeholder="Share your thoughts..." required maxlength="500"></textarea>
+      </div>
+      <button type="submit" class="button">Post</button>
+      <p id="status" class="status" aria-live="polite" hidden></p>
+    </form>
+
+    <nav class="tabs card" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="wall" role="tab" aria-selected="true">Wall</button>
+      <button class="tab" data-tab="stats" role="tab">Stats</button>
+      <button class="tab" data-tab="about" role="tab">About</button>
+    </nav>
+
+    <section id="tab-wall" class="tab-panel active" role="tabpanel">
+      <div class="toolbar card">
+        <input id="search" class="search" type="search" placeholder="Search feedbacks..." aria-label="Search feedbacks" />
+      </div>
+      <div id="feed" class="feed" aria-live="polite"></div>
+      <div class="loadmore-wrap">
+        <button id="load-more" class="button">Load more</button>
+      </div>
+    </section>
+
+    <section id="tab-stats" class="tab-panel" role="tabpanel" hidden>
+      <div class="card" id="stats">
+        <h2>Stats</h2>
+        <div id="stats-content">Loading…</div>
+      </div>
+    </section>
+
+    <section id="tab-about" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>About</h2>
+        <p>This is a mini real-time feedback wall built with Node.js, Express, MongoDB, and Socket.io. It demonstrates a simple full-stack app with live updates.</p>
+        <ul>
+          <li>Post short feedback with a username</li>
+          <li>See messages appear via polling</li>
+          <li>Search and a clean UI</li>
+        </ul>
+      </div>
+    </section>
+
+    
+
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Configure your backend base URL here if needed
+    window.__BACKEND_URL__ = localStorage.getItem('BACKEND_URL') || 'http://localhost:4000';
+  </script>
+</body>
+<style>
+  /* Small helper if user opens file directly without server */
+  body::after { content: ""; }
+</style>
+</html>
+
+
